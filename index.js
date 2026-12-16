@@ -1,12 +1,10 @@
 const bar = document.getElementById('bar');
 function webpageOpen(){
     var URL = bar.value;
-    if (URL === "calculator" || URL === "Calculator"){
-        URL = "cu.html";
-    } else if (URL === "photos" || URL === "Photos" || URL === "My Photos" || URL === "my photos" || URL === "My photos"){
-        URL = "photoz.html"
-    } else if(URL === "tynker"){
-        URL = "https://tynker.com"
+    if(URL.includes(".com") || URL.includes(".org") || URL.includes(".net") || URL.includes(".edu") || URL.includes(".store") || URL.includes(".sh")){
+		URL = "https://" + bar.value;
+	}else{
+        URL = "https://google.com/search?q=" + bar.value;
     }
     if (event.keyCode === 13){location.href = URL}
 }
